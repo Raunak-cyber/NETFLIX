@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon track – Premium Sustainability & Carbon Intelligence</title>
+    <meta name="description" content="AI-powered carbon footprint tracking platform helping individuals and businesses understand, reduce, and offset their environmental impact.">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Three.js for 3D globe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls for Three.js camera interaction -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- GSAP for premium animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Premium Header -->
+    <header class="glass-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                <span>Carbon <span class="accent-text">track</span></span>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#why-carbon" class="nav-link">Why Carbon</a>
+                <a href="#calculator" class="nav-link">Calculator</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#ai-advisor" class="nav-link">AI Advisor</a>
+                <a href="#offset" class="nav-link">Offsets</a>
+                <a href="#challenges" class="nav-link">Challenges</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="score-badge glass-card" id="header-score-badge">
+                    <i data-lucide="leaf" class="badge-icon"></i>
+                    <span>Score: <strong id="header-score-val">100</strong></span>
+                </div>
+                <a href="#calculator" class="btn-primary">Get Started</a>
+                <button class="mobile-toggle" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Slide-out -->
+    <div class="mobile-menu glass-card">
+        <nav class="mobile-nav-links">
+            <a href="#hero" class="mobile-link">Home</a>
+            <a href="#why-carbon" class="mobile-link">Why Carbon</a>
+            <a href="#calculator" class="mobile-link">Calculator</a>
+            <a href="#dashboard" class="mobile-link">Dashboard</a>
+            <a href="#ai-advisor" class="mobile-link">AI Advisor</a>
+            <a href="#offset" class="mobile-link">Offsets</a>
+            <a href="#challenges" class="mobile-link">Challenges</a>
+            <a href="#calculator" class="mobile-link btn-primary mobile-btn">Calculate Now</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <!-- Background Nature Video with 3D Overlay -->
+        <div class="video-background-container">
+            <video id="hero-video" autoplay loop muted playsinline class="bg-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-forest-aerial-view-with-light-beams-4835-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <!-- Three.js Canvas container (renders earth globe on the right side) -->
+        <div id="globe-canvas-container" class="globe-container"></div>
+
+        <div class="hero-content container">
+            <div class="hero-text">
+                <div class="tagline glass-card animate-on-scroll">
+                    <i data-lucide="sparkles" class="tagline-icon"></i>
+                    <span>AI-Powered Sustainability Platform</span>
+                </div>
+                <h1 class="hero-title animate-on-scroll">Measure Today.<br><span class="gradient-text">Reduce Tomorrow.</span></h1>
+                <p class="hero-subtitle animate-on-scroll">
+                    Track your carbon footprint across travel, electricity, food consumption, and waste generation while discovering practical ways to build a greener future.
+                </p>
+                <div class="hero-buttons animate-on-scroll">
+                    <a href="#calculator" class="btn-primary btn-lg">Calculate My Footprint</a>
+                    <a href="#why-carbon" class="btn-secondary btn-lg">Explore Sustainability</a>
+                </div>
+            </div>
+
+            <!-- Floating Stats Grid -->
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="2400000">0</h3>
+                    <p class="stat-label">CO₂ Calculations</p>
+                </div>
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="150000">0</h3>
+                    <p class="stat-label">Active Users</p>
+                </div>
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="38000000">0</h3>
+                    <p class="stat-label">Kg Carbon Offset</p>
+                </div>
+                <div class="stat-card glass-card">
+                    <h3 class="stat-number" data-target="120">0</h3>
+                    <p class="stat-label">Countries Active</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="mouse-icon">
+                <span class="wheel"></span>
+            </span>
+            <span class="scroll-text">Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Why Carbon Matters -->
+    <section id="why-carbon" class="why-carbon-section section-padding">
+        <div class="container grid-2">
+            <!-- Left Side: Interactive particle canvas / visual flow -->
+            <div class="why-visual-container">
+                <canvas id="particle-flow-canvas"></canvas>
+                <div class="floating-data-card glass-card">
+                    <i data-lucide="alert-triangle" class="warning-icon text-red"></i>
+                    <div>
+                        <h4>Global Temp Rise</h4>
+                        <p class="+1.2">Current projection: +1.5°C critical limit approaching.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Narrative and Cards -->
+            <div class="why-content">
+                <h2 class="section-title">The Invisible Impact</h2>
+                <p class="section-desc">
+                    Every flight, meal, electricity bill, and product purchase leaves a carbon footprint. Greenhouse gases contribute to climate change, rising temperatures, extreme weather, and biodiversity loss. Carbon track helps you understand exactly where your emissions come from and how to reduce them.
+                </p>
+
+                <div class="impact-cards-grid">
+                    <div class="impact-card glass-card" onclick="openTopicModal('climate')">
+                        <div class="icon-wrap red-glow">
+                            <i data-lucide="thermometer-sun"></i>
+                        </div>
+                        <h3>Climate Change</h3>
+                        <p>Rising temperatures disrupt ecosystems and trigger severe droughts and fires.</p>
+                        <span class="learn-more">Learn more <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <div class="impact-card glass-card" onclick="openTopicModal('pollution')">
+                        <div class="icon-wrap blue-glow">
+                            <i data-lucide="wind"></i>
+                        </div>
+                        <h3>Air Pollution</h3>
+                        <p>Fossil fuel emissions trap toxins, damaging respiratory health and air quality.</p>
+                        <span class="learn-more">Learn more <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <div class="impact-card glass-card" onclick="openTopicModal('sealevels')">
+                        <div class="icon-wrap cyan-glow">
+                            <i data-lucide="waves"></i>
+                        </div>
+                        <h3>Rising Sea Levels</h3>
+                        <p>Melting glaciers submerge coastal communities and trigger floods.</p>
+                        <span class="learn-more">Learn more <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <div class="impact-card glass-card" onclick="openTopicModal('sustainable')">
+                        <div class="icon-wrap green-glow">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <h3>Sustainable Living</h3>
+                        <p>Transitioning to clean energy and lower consumption preserves vital resources.</p>
+                        <span class="learn-more">Learn more <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carbon Calculator Section -->
+    <section id="calculator" class="calculator-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Personal Footprint Calculator</h2>
+                <p class="section-desc">Input your lifestyle data below. Our algorithms calculate your footprint instantly using standard carbon coefficients.</p>
+            </div>
+
+            <div class="calculator-wrapper grid-calc">
+                <!-- Left: Inputs -->
+                <div class="calc-inputs-card glass-card">
+                    <!-- Calculator Tab Controls -->
+                    <div class="calc-tabs">
+                        <button class="calc-tab-btn active" data-tab="travel">
+                            <i data-lucide="car"></i> Travel
+                        </button>
+                        <button class="calc-tab-btn" data-tab="electricity">
+                            <i data-lucide="zap"></i> Energy
+                        </button>
+                        <button class="calc-tab-btn" data-tab="food">
+                            <i data-lucide="utensils"></i> Food
+                        </button>
+                        <button class="calc-tab-btn" data-tab="waste">
+                            <i data-lucide="trash-2"></i> Waste
+                        </button>
+                    </div>
+
+                    <!-- Tab Contents -->
+                    <div class="calc-tab-contents">
+                        <!-- Travel Tab -->
+                        <div class="calc-tab-content active" id="tab-travel">
+                            <div class="input-group">
+                                <label for="car-distance">Weekly Car Travel <span class="val-display"><strong id="car-val">100</strong> km</span></label>
+                                <input type="range" id="car-distance" min="0" max="1000" value="100" class="slider">
+                                <div class="slider-labels"><span>0 km</span><span>500 km</span><span>1000 km</span></div>
+                            </div>
+                            <div class="input-group">
+                                <label for="bike-distance">Weekly Cycling / Walking <span class="val-display"><strong id="bike-val">20</strong> km</span></label>
+                                <input type="range" id="bike-distance" min="0" max="200" value="20" class="slider">
+                                <div class="slider-labels"><span>0 km</span><span>100 km</span><span>200 km</span></div>
+                            </div>
+                            <div class="input-group">
+                                <label for="flights">Flights per Year <span class="val-display"><strong id="flights-val">2</strong> flights</span></label>
+                                <input type="range" id="flights" min="0" max="25" value="2" class="slider">
+                                <div class="slider-labels"><span>0 flights</span><span>12 flights</span><span>25 flights</span></div>
+                            </div>
+                            <div class="input-group">
+                                <label for="public-transport">Weekly Public Transport <span class="val-display"><strong id="public-val">30</strong> km</span></label>
+                                <input type="range" id="public-transport" min="0" max="500" value="30" class="slider">
+                                <div class="slider-labels"><span>0 km</span><span>250 km</span><span>500 km</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Electricity Tab -->
+                        <div class="calc-tab-content" id="tab-electricity">
+                            <div class="input-group">
+                                <label for="electricity-usage">Monthly Electricity Usage <span class="val-display"><strong id="elec-val">300</strong> kWh</span></label>
+                                <input type="range" id="electricity-usage" min="0" max="2000" value="300" class="slider">
+                                <div class="slider-labels"><span>0 kWh</span><span>1000 kWh</span><span>2000 kWh</span></div>
+                            </div>
+                            <div class="input-group-checkbox glass-card">
+                                <input type="checkbox" id="clean-energy-source">
+                                <label for="clean-energy-source">
+                                    <strong>Renewable Energy Source</strong>
+                                    <span>Check this if your home is powered by solar, wind, or low-carbon utilities.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Food Tab -->
+                        <div class="calc-tab-content" id="tab-food">
+                            <label class="group-title">Primary Diet Style</label>
+                            <div class="radio-selector-grid">
+                                <label class="radio-card glass-card active">
+                                    <input type="radio" name="diet" value="vegetarian" checked>
+                                    <div class="radio-content">
+                                        <i data-lucide="salad" class="diet-icon green"></i>
+                                        <strong>Vegetarian / Vegan</strong>
+                                        <span>No meat, low plant emissions.</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card glass-card">
+                                    <input type="radio" name="diet" value="mixed">
+                                    <div class="radio-content">
+                                        <i data-lucide="beef" class="diet-icon orange"></i>
+                                        <strong>Mixed Diet</strong>
+                                        <span>Balanced meat & vegetables.</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card glass-card">
+                                    <input type="radio" name="diet" value="heavy-meat">
+                                    <div class="radio-content">
+                                        <i data-lucide="drumstick" class="diet-icon red"></i>
+                                        <strong>Heavy Meat</strong>
+                                        <span>Frequent beef, pork, and poultry.</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Waste Tab -->
+                        <div class="calc-tab-content" id="tab-waste">
+                            <div class="input-group">
+                                <label class="group-title">Recycling habits</label>
+                                <div class="radio-selector-grid-row">
+                                    <label class="btn-check glass-card">
+                                        <input type="radio" name="recycling" value="none">
+                                        <span>Rarely Recycle</span>
+                                    </label>
+                                    <label class="btn-check glass-card active">
+                                        <input type="radio" name="recycling" value="some" checked>
+                                        <span>Recycle Some Items</span>
+                                    </label>
+                                    <label class="btn-check glass-card">
+                                        <input type="radio" name="recycling" value="heavy">
+                                        <span>Strict Recycling</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="group-title">Single-use Plastic Usage</label>
+                                <div class="radio-selector-grid-row">
+                                    <label class="btn-check glass-card active">
+                                        <input type="radio" name="plastic" value="high" checked>
+                                        <span>Frequent Plastic</span>
+                                    </label>
+                                    <label class="btn-check glass-card">
+                                        <input type="radio" name="plastic" value="medium">
+                                        <span>Minimal Plastic</span>
+                                    </label>
+                                    <label class="btn-check glass-card">
+                                        <input type="radio" name="plastic" value="none">
+                                        <span>Zero-Plastic Goal</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Meter & Results -->
+                <div class="calc-results-card glass-card text-center">
+                    <h3 class="results-title">Calculated Impact</h3>
+                    
+                    <div class="meter-container">
+                        <svg class="circular-meter" viewBox="0 0 100 100">
+                            <circle class="meter-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="meter-bar" id="meter-score-bar" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="meter-text">
+                            <span class="score-label">Sustainability Score</span>
+                            <span class="score-number" id="calc-score-val">84</span>
+                            <span class="score-grade" id="calc-grade-val">Grade B</span>
+                        </div>
+                    </div>
+
+                    <div class="emissions-summary">
+                        <div class="emissions-row">
+                            <span class="summary-label">Monthly CO₂ Footprint</span>
+                            <span class="summary-val"><strong id="monthly-co2-val">320</strong> kg</span>
+                        </div>
+                        <div class="emissions-row">
+                            <span class="summary-label">Annual CO₂ Footprint</span>
+                            <span class="summary-val"><strong id="annual-co2-val">3,840</strong> kg</span>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn-primary btn-full" id="save-footprint-btn">
+                            <i data-lucide="save"></i> Save to Dashboard History
+                        </button>
+                        <a href="#ai-advisor" class="btn-text">
+                            See how to improve <i data-lucide="chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carbon Breakdown Dashboard -->
+    <section id="dashboard" class="dashboard-section section-padding border-top">
+        <div class="container">
+            <div class="section-header">
+                <span class="pre-title green">Real-Time Carbon Intelligence</span>
+                <h2 class="section-title">Know Where Every Kilogram Comes From</h2>
+                <p class="section-desc">Analyze your emission distribution, benchmark performance against world targets, and record carbon progress.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Left: Pie Chart card -->
+                <div class="chart-card glass-card">
+                    <div class="card-header">
+                        <h3>Emissions Breakdown</h3>
+                        <span class="badge badge-green">Current Calculation</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emissions-pie-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Metrics & Target Progress -->
+                <div class="details-card glass-card">
+                    <div class="card-header">
+                        <h3>Eco Benchmarks</h3>
+                        <span class="badge badge-accent">Paris Accord Alignment</span>
+                    </div>
+
+                    <div class="benchmarks-list">
+                        <div class="benchmark-item">
+                            <div class="benchmark-info">
+                                <span>Your Annual Level</span>
+                                <span class="benchmark-val"><strong id="dash-annual-val">3.8</strong> Tons CO₂</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar orange-bg" id="bar-user-emissions" style="width: 78%"></div>
+                            </div>
+                        </div>
+
+                        <div class="benchmark-item">
+                            <div class="benchmark-info">
+                                <span>Global Target (Max per Person)</span>
+                                <span class="benchmark-val">2.0 Tons CO₂</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar green-bg" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <div class="benchmark-item">
+                            <div class="benchmark-info">
+                                <span>United States Average</span>
+                                <span class="benchmark-val">16.0 Tons CO₂</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar red-bg" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carbon-history-log">
+                        <h4>Saved Footprint History</h4>
+                        <div class="history-table-container">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Score</th>
+                                        <th>Monthly CO₂</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-rows">
+                                    <!-- Dynamic rows loaded from localStorage -->
+                                    <tr class="empty-row">
+                                        <td colspan="4">No saved footprint data found. Adjust sliders and click Save.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn-secondary btn-sm" id="clear-history-btn" style="margin-top: 10px; display: none;">
+                            Clear Logs
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Trend Line Chart -->
+            <div class="trend-card glass-card section-margin-top">
+                <div class="card-header">
+                    <h3>Emissions History & Trends</h3>
+                    <span>Monthly Tracking Comparison</span>
+                </div>
+                <div class="trend-chart-container">
+                    <canvas id="trend-line-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Sustainability Advisor -->
+    <section id="ai-advisor" class="ai-advisor-section section-padding border-top">
+        <div class="container">
+            <div class="grid-2">
+                <div class="ai-image-col">
+                    <div class="ai-robot-card glass-card">
+                        <div class="robot-face">
+                            <div class="robot-eye left-eye"></div>
+                            <div class="robot-eye right-eye"></div>
+                        </div>
+                        <div class="ai-chat-bubble font-outfit">
+                            <p id="ai-bubble-text">"Hi! I'm your Sustainability Assistant. Let's optimize your daily habits to reduce emissions and unlock badges."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-content-col">
+                    <span class="pre-title green">Interactive Recommendations</span>
+                    <h2 class="section-title">Personalized Green Recommendations</h2>
+                    <p class="section-desc">We analyzed your footprint data. Apply these green modifications to see your prospective carbon reduction and score boost.</p>
+
+                    <!-- Interactive Advisor Checklist -->
+                    <div class="advisor-checklist">
+                        <div class="checklist-item glass-card" data-saving="450" data-cat="travel">
+                            <input type="checkbox" id="rec-cycling" class="advisor-checkbox">
+                            <label for="rec-cycling" class="checklist-label">
+                                <div class="rec-icon"><i data-lucide="bike"></i></div>
+                                <div class="rec-details">
+                                    <strong>Replace 3 car trips with cycling</strong>
+                                    <span>Reduces fuel combustion. Saves 450 Kg CO₂/year.</span>
+                                </div>
+                                <div class="rec-saving-badge">+450kg</div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item glass-card" data-saving="320" data-cat="electricity">
+                            <input type="checkbox" id="rec-electricity" class="advisor-checkbox">
+                            <label for="rec-electricity" class="checklist-label">
+                                <div class="rec-icon"><i data-lucide="bolt"></i></div>
+                                <div class="rec-details">
+                                    <strong>Reduce electricity usage by 12%</strong>
+                                    <span>Power down standby electronics. Saves 320 Kg CO₂/year.</span>
+                                </div>
+                                <div class="rec-saving-badge">+320kg</div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item glass-card" data-saving="240" data-cat="electricity">
+                            <input type="checkbox" id="rec-led" class="advisor-checkbox">
+                            <label for="rec-led" class="checklist-label">
+                                <div class="rec-icon"><i data-lucide="lightbulb"></i></div>
+                                <div class="rec-details">
+                                    <strong>Switch to LED lighting</strong>
+                                    <span>LEDs consume 80% less heat. Saves 240 Kg CO₂/year.</span>
+                                </div>
+                                <div class="rec-saving-badge">+240kg</div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item glass-card" data-saving="180" data-cat="waste">
+                            <input type="checkbox" id="rec-recycle" class="advisor-checkbox">
+                            <label for="rec-recycle" class="checklist-label">
+                                <div class="rec-icon"><i data-lucide="recycle"></i></div>
+                                <div class="rec-details">
+                                    <strong>Increase recycling frequency</strong>
+                                    <span>Prevents landfill methane. Saves 180 Kg CO₂/year.</span>
+                                </div>
+                                <div class="rec-saving-badge">+180kg</div>
+                            </label>
+                        </div>
+
+                        <div class="checklist-item glass-card" data-saving="350" data-cat="food">
+                            <input type="checkbox" id="rec-food-waste" class="advisor-checkbox">
+                            <label for="rec-food-waste" class="checklist-label">
+                                <div class="rec-icon"><i data-lucide="apple"></i></div>
+                                <div class="rec-details">
+                                    <strong>Reduce food waste</strong>
+                                    <span>Plan meals to prevent organic rot. Saves 350 Kg CO₂/year.</span>
+                                </div>
+                                <div class="rec-saving-badge">+350kg</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Savings Live Display -->
+                    <div class="savings-summary-card glass-card">
+                        <div class="savings-metric">
+                            <span class="metric-label">Estimated Yearly CO₂ Savings</span>
+                            <span class="metric-value" id="ai-savings-value">0 kg</span>
+                        </div>
+                        <div class="savings-metric">
+                            <span class="metric-label">Adjusted Carbon Score</span>
+                            <span class="metric-value text-green" id="ai-projected-score">84</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carbon Offset Planner -->
+    <section id="offset" class="offset-section section-padding border-top">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="pre-title green">Take Direct Action</span>
+                <h2 class="section-title">Offset What You Can't Avoid</h2>
+                <p class="section-desc">Support global environmental initiatives. Live offset calculation dynamically tracks requirements to make you carbon neutral.</p>
+            </div>
+
+            <div class="offset-grid">
+                <!-- Left: Options selectors -->
+                <div class="offset-options">
+                    <div class="offset-card glass-card active" data-project="trees" data-rate="15" data-offset="20">
+                        <div class="offset-media">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=300" alt="Tree Planting" class="offset-img">
+                        </div>
+                        <div class="offset-details">
+                            <div class="details-top">
+                                <h3>Tree Planting</h3>
+                                <span class="cost-tag">$15 / tree</span>
+                            </div>
+                            <p>Reforesting degraded habitats, conserving soil, and reviving local flora.</p>
+                            <span class="offset-metric">Offsets ~20 Kg CO₂ / Year per tree</span>
+                        </div>
+                    </div>
+
+                    <div class="offset-card glass-card" data-project="solar" data-rate="25" data-offset="50">
+                        <div class="offset-media">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=300" alt="Renewable Solar Energy" class="offset-img">
+                        </div>
+                        <div class="offset-details">
+                            <div class="details-top">
+                                <h3>Renewable Energy Projects</h3>
+                                <span class="cost-tag">$25 / unit</span>
+                            </div>
+                            <p>Funding grids transition to solar photovoltaic arrays and wind farms.</p>
+                            <span class="offset-metric">Offsets ~50 Kg CO₂ / Year per unit</span>
+                        </div>
+                    </div>
+
+                    <div class="offset-card glass-card" data-project="ocean" data-rate="10" data-offset="15">
+                        <div class="offset-media">
+                            <img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?auto=format&fit=crop&q=80&w=300" alt="Ocean Cleanup" class="offset-img">
+                        </div>
+                        <div class="offset-details">
+                            <div class="details-top">
+                                <h3>Ocean Cleanup Initiatives</h3>
+                                <span class="cost-tag">$10 / kg</span>
+                            </div>
+                            <p>Removing synthetic trash from beaches and deploying sea-bins in harbours.</p>
+                            <span class="offset-metric">Offsets ~15 Kg CO₂ / Year per kg</span>
+                        </div>
+                    </div>
+
+                    <div class="offset-card glass-card" data-project="community" data-rate="30" data-offset="40">
+                        <div class="offset-media">
+                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=300" alt="Community Sustainability" class="offset-img">
+                        </div>
+                        <div class="offset-details">
+                            <div class="details-top">
+                                <h3>Community Sustainability Programs</h3>
+                                <span class="cost-tag">$30 / kit</span>
+                            </div>
+                            <p>Distributing energy-efficient cookstoves and water filters globally.</p>
+                            <span class="offset-metric">Offsets ~40 Kg CO₂ / Year per kit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Calculator Summary & Checkouts -->
+                <div class="offset-calculator glass-card">
+                    <h3>Offset Simulator</h3>
+                    <p class="calc-hint">Select a project on the left to simulate your footprint absorption requirements.</p>
+                    
+                    <div class="selected-project-display">
+                        <span class="label">Project Selected</span>
+                        <strong id="selected-project-name">Tree Planting</strong>
+                    </div>
+
+                    <div class="offset-calculations-box">
+                        <div class="offset-calc-row">
+                            <span>Your Annual CO₂ Footprint</span>
+                            <span id="offset-annual-footprint">3,840 kg</span>
+                        </div>
+                        <div class="offset-calc-row highlight">
+                            <span>Units Required (to neutralize footprint)</span>
+                            <span id="offset-units-required">192 units</span>
+                        </div>
+                        <div class="offset-calc-row">
+                            <span>Offset Cost</span>
+                            <span id="offset-estimated-cost" class="text-green">$2,880.00</span>
+                        </div>
+                        <div class="offset-calc-row">
+                            <span>Offset Absorption Timeline</span>
+                            <span id="offset-timeline">12 Months</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Offset Amount Slider -->
+                    <div class="input-group offset-custom-slider">
+                        <label for="offset-quantity-slider">Choose Offset Contribution: <span class="val-display"><strong id="offset-quantity-val">10</strong> units</span></label>
+                        <input type="range" id="offset-quantity-slider" min="1" max="250" value="10" class="slider">
+                        <div class="slider-labels"><span>1 unit</span><span>125 units</span><span>250 units</span></div>
+                    </div>
+
+                    <div class="contribution-summary-box">
+                        <div class="contrib-row">
+                            <span>Contribution Cost</span>
+                            <strong id="contrib-cost" class="text-green">$150.00</strong>
+                        </div>
+                        <div class="contrib-row">
+                            <span>CO₂ Absorbed</span>
+                            <strong id="contrib-absorbed">200 kg CO₂ / year</strong>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-full btn-lg" id="offset-purchase-btn">
+                        <i data-lucide="credit-card"></i> Fund Offset & Neutralize Emissions
+                    </button>
+                    <p class="transaction-secured text-center"><i data-lucide="shield-check"></i> 100% Tax-deductible. Certified under Gold Standard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn & Explore Section -->
+    <section id="explore" class="explore-section section-padding border-top">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="pre-title green">Environmental Hub</span>
+                <h2 class="section-title">Learn & Explore</h2>
+                <p class="section-desc">Deepen your knowledge of environmental conservation and climate science through our curated education cards.</p>
+            </div>
+
+            <div class="explore-grid">
+                <div class="explore-card glass-card" onclick="openTopicModal('carbon-details')">
+                    <div class="explore-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400" alt="Earth Grid" class="explore-img">
+                    </div>
+                    <div class="explore-body">
+                        <span class="card-tag">Science</span>
+                        <h3>What is Carbon Footprint?</h3>
+                        <p>A comprehensive guide on greenhouse gases and how human activity generates emissions.</p>
+                        <span class="read-time"><i data-lucide="clock"></i> 5 min read</span>
+                    </div>
+                </div>
+
+                <div class="explore-card glass-card" onclick="openTopicModal('climate-details')">
+                    <div class="explore-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&q=80&w=400" alt="Glacier melting" class="explore-img">
+                    </div>
+                    <div class="explore-body">
+                        <span class="card-tag">Climate Change</span>
+                        <h3>Climate Change Explained</h3>
+                        <p>Understanding global warming, negative feedbacks, and the pathway to limiting warming to 1.5°C.</p>
+                        <span class="read-time"><i data-lucide="clock"></i> 8 min read</span>
+                    </div>
+                </div>
+
+                <div class="explore-card glass-card" onclick="openTopicModal('renewable-details')">
+                    <div class="explore-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=400" alt="Wind Turbines" class="explore-img">
+                    </div>
+                    <div class="explore-body">
+                        <span class="card-tag">Energy</span>
+                        <h3>Renewable Energy Pathways</h3>
+                        <p>How solar panels, offshore wind, geothermal energy, and grid batteries replace coal and oil.</p>
+                        <span class="read-time"><i data-lucide="clock"></i> 6 min read</span>
+                    </div>
+                </div>
+
+                <div class="explore-card glass-card" onclick="openTopicModal('transport-details')">
+                    <div class="explore-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&q=80&w=400" alt="Electric Car Charging" class="explore-img">
+                    </div>
+                    <div class="explore-body">
+                        <span class="card-tag">Transportation</span>
+                        <h3>Sustainable Transportation</h3>
+                        <p>The benefits of electric vehicles, active mobility, mass transit, and sustainable aviation fuels.</p>
+                        <span class="read-time"><i data-lucide="clock"></i> 7 min read</span>
+                    </div>
+                </div>
+
+                <div class="explore-card glass-card" onclick="openTopicModal('lifestyle-details')">
+                    <div class="explore-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=400" alt="Zero Waste Shopping" class="explore-img">
+                    </div>
+                    <div class="explore-body">
+                        <span class="card-tag">Lifestyle</span>
+                        <h3>Eco-Friendly Lifestyle Tips</h3>
+                        <p>Practical daily tips: compost kitchen scraps, support zero-waste stores, and avoid fast fashion.</p>
+                        <span class="read-time"><i data-lucide="clock"></i> 4 min read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Challenges & Achievements -->
+    <section id="challenges" class="challenges-section section-padding border-top">
+        <div class="container">
+            <div class="section-header">
+                <span class="pre-title green">Gamified Challenges</span>
+                <h2 class="section-title">Sustainability Challenges</h2>
+                <p class="section-desc">Build green habits by completing weekly tasks. Earn profile badges and boost your sustainability rank!</p>
+            </div>
+
+            <div class="challenges-grid">
+                <!-- Challenges List -->
+                <div class="challenges-board">
+                    <div class="challenge-item glass-card" id="challenge-zerowaste">
+                        <div class="challenge-details">
+                            <div class="challenge-meta">
+                                <span class="challenge-type">LIFESTYLE</span>
+                                <span class="challenge-points">+50 Points</span>
+                            </div>
+                            <h3>Zero-Waste Week</h3>
+                            <p>Avoid buying items in plastic packaging and recycle everything for 7 days.</p>
+                        </div>
+                        <button class="btn-secondary challenge-btn" onclick="toggleChallenge('zerowaste')">Start Challenge</button>
+                    </div>
+
+                    <div class="challenge-item glass-card" id="challenge-bike">
+                        <div class="challenge-details">
+                            <div class="challenge-meta">
+                                <span class="challenge-type">TRAVEL</span>
+                                <span class="challenge-points">+60 Points</span>
+                            </div>
+                            <h3>Bike-to-Work Challenge</h3>
+                            <p>Replace car commuting with bicycling, walking, or public transport for 5 days.</p>
+                        </div>
+                        <button class="btn-secondary challenge-btn" onclick="toggleChallenge('bike')">Start Challenge</button>
+                    </div>
+
+                    <div class="challenge-item glass-card" id="challenge-plastic">
+                        <div class="challenge-details">
+                            <div class="challenge-meta">
+                                <span class="challenge-type">LIFESTYLE</span>
+                                <span class="challenge-points">+75 Points</span>
+                            </div>
+                            <h3>Plastic-Free Month</h3>
+                            <p>Zero single-use straws, bottles, cups, or shopping bags for 30 consecutive days.</p>
+                        </div>
+                        <button class="btn-secondary challenge-btn" onclick="toggleChallenge('plastic')">Start Challenge</button>
+                    </div>
+
+                    <div class="challenge-item glass-card" id="challenge-energy">
+                        <div class="challenge-details">
+                            <div class="challenge-meta">
+                                <span class="challenge-type">ENERGY</span>
+                                <span class="challenge-points">+40 Points</span>
+                            </div>
+                            <h3>Energy Saving Sprint</h3>
+                            <p>Turn off home appliances completely, use cold water for washing, and unplug unused electronics.</p>
+                        </div>
+                        <button class="btn-secondary challenge-btn" onclick="toggleChallenge('energy')">Start Challenge</button>
+                    </div>
+                </div>
+
+                <!-- Unlocked Badges Showcase -->
+                <div class="badges-showcase-card glass-card text-center">
+                    <h3>Unlocked Achievements</h3>
+                    <p class="badge-status-desc">Earn points from calculations, offsets, and challenges to unlock badges.</p>
+                    
+                    <div class="badges-grid">
+                        <div class="badge-item glass-card locked" id="badge-eco-starter" data-info="Unlock by saving your first carbon calculations.">
+                            <div class="badge-icon-wrap bg-green-glow">
+                                <i data-lucide="seedling"></i>
+                            </div>
+                            <h4>Eco Starter</h4>
+                            <span class="badge-status">Locked</span>
+                        </div>
+
+                        <div class="badge-item glass-card locked" id="badge-green-explorer" data-info="Unlock by completing any active carbon challenge.">
+                            <div class="badge-icon-wrap bg-blue-glow">
+                                <i data-lucide="compass"></i>
+                            </div>
+                            <h4>Green Explorer</h4>
+                            <span class="badge-status">Locked</span>
+                        </div>
+
+                        <div class="badge-item glass-card locked" id="badge-climate-hero" data-info="Unlock by reaching a carbon score above 85.">
+                            <div class="badge-icon-wrap bg-orange-glow">
+                                <i data-lucide="shield"></i>
+                            </div>
+                            <h4>Climate Hero</h4>
+                            <span class="badge-status">Locked</span>
+                        </div>
+
+                        <div class="badge-item glass-card locked" id="badge-neutral-champion" data-info="Unlock by neutralizing emissions via the Offset Planner.">
+                            <div class="badge-icon-wrap bg-purple-glow">
+                                <i data-lucide="award"></i>
+                            </div>
+                            <h4>Carbon Neutral Champion</h4>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+
+                    <div class="sustainability-rank-box">
+                        <span>Current Rank</span>
+                        <h4 id="user-rank-val" class="gradient-text">Novice Conservationist</h4>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar green-bg" id="rank-progress-bar" style="width: 25%"></div>
+                        </div>
+                        <p class="rank-points-display" id="user-points-val">Points: 25 / 100</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section section-padding border-top">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="pre-title green">Success Stories</span>
+                <h2 class="section-title">What the Community Says</h2>
+            </div>
+
+            <div class="testimonials-wrapper">
+                <div class="testimonials-carousel" id="testimonial-container">
+                    <div class="testimonial-card glass-card active">
+                        <div class="testimonial-rating">
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                        </div>
+                        <p class="testimonial-quote">"Using Carbon track helped our small software company measure and reduce our electricity overheads. Over 1 year, we cut emissions by 34% and offset the rest."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar bg-green">SC</div>
+                            <div class="author-info">
+                                <strong>Sarah Chen</strong>
+                                <span>Operations Director, TechShift</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-metrics">
+                            <div class="metric"><span class="val">3.4 Tons</span><span class="lbl">Reduced</span></div>
+                            <div class="metric"><span class="val">$1,800</span><span class="lbl">Cost Saved</span></div>
+                            <div class="metric"><span class="val">170</span><span class="lbl">Trees Planted</span></div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card glass-card">
+                        <div class="testimonial-rating">
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                        </div>
+                        <p class="testimonial-quote">"The lifestyle challenges gamified eco habits for my kids. We started bicycling to the store and composting our food scraps. Carbon score went from 42 to 88!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar bg-blue">MK</div>
+                            <div class="author-info">
+                                <strong>Marcus K.</strong>
+                                <span>Homeowner & Parent</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-metrics">
+                            <div class="metric"><span class="val">1,200 Kg</span><span class="lbl">Reduced</span></div>
+                            <div class="metric"><span class="val">$450</span><span class="lbl">Cost Saved</span></div>
+                            <div class="metric"><span class="val">60</span><span class="lbl">Trees Planted</span></div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card glass-card">
+                        <div class="testimonial-rating">
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                            <i data-lucide="star" class="star-icon"></i>
+                        </div>
+                        <p class="testimonial-quote">"Calculating emissions became a core habit. The AI Advisor pointed out that replacing short flights with train commutes saved tons of CO₂. Extremely insightful."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar bg-orange">EV</div>
+                            <div class="author-info">
+                                <strong>Elena Rostova</strong>
+                                <span>Freelance Consultant</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-metrics">
+                            <div class="metric"><span class="val">2.8 Tons</span><span class="lbl">Reduced</span></div>
+                            <div class="metric"><span class="val">$720</span><span class="lbl">Cost Saved</span></div>
+                            <div class="metric"><span class="val">140</span><span class="lbl">Trees Planted</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev-btn" id="prev-testimonial" aria-label="Previous Testimonial">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next-btn" id="next-testimonial" aria-label="Next Testimonial">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="cta-video-container">
+            <video id="cta-video" autoplay loop muted playsinline class="bg-video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-globe-of-the-earth-rotating-in-space-40671-large.mp4" type="video/mp4">
+            </video>
+            <div class="cta-video-overlay"></div>
+        </div>
+
+        <div class="container text-center cta-content">
+            <h2 class="cta-title">Small Changes Create Massive Impact</h2>
+            <p class="cta-subtitle">Start tracking your footprint today and take meaningful steps toward a sustainable future.</p>
+            <div class="cta-buttons">
+                <a href="#calculator" class="btn-primary btn-lg">Start Tracking Free</a>
+                <button class="btn-secondary btn-lg" onclick="openTopicModal('demo')">View Demo Video</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo footer-logo">
+                    <div class="logo-icon"></div>
+                    <span>Carbon <span class="accent-text">track</span></span>
+                </a>
+                <p>An intelligent carbon management system equipping global citizens with calculators, offset planner simulation, and real-world conservation incentives.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i data-lucide="github"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#calculator">Calculator</a></li>
+                    <li><a href="#dashboard">Emissions Dashboard</a></li>
+                    <li><a href="#ai-advisor">AI Advisor</a></li>
+                    <li><a href="#offset">Offset Planner</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#explore">Education Hub</a></li>
+                    <li><a href="#challenges">Active Challenges</a></li>
+                    <li><a href="#">Security & GDPR</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Updated</h4>
+                <p>Get weekly recommendations, global climate statistics, and platform updates.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to newsletter!'); this.reset();">
+                    <input type="email" placeholder="Enter your email" required class="glass-input">
+                    <button type="submit" class="btn-primary-form" aria-label="Subscribe newsletter"><i data-lucide="arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom text-center">
+            <p>&copy; 2026 Carbon track. Developed for global environmental stewardship. All calculations use verified greenhouse emissions data (EPA, IPCC).</p>
+        </div>
+    </footer>
+
+    <!-- Topic Modals -->
+    <div id="topic-modal" class="modal-container">
+        <div class="modal-card glass-card">
+            <button class="modal-close" onclick="closeTopicModal()" aria-label="Close Modal">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-body-content" id="modal-content-area">
+                <!-- Content will load dynamically based on clicked item -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Background music/ambient audio control toggler (Premium Touch) -->
+    <div class="audio-widget-container glass-card" id="ambient-audio-ctrl" onclick="toggleAmbientAudio()">
+        <i data-lucide="volume-x" id="audio-icon"></i>
+        <span>Forest Ambience</span>
+        <audio id="ambient-forest-audio" loop>
+            <source src="https://assets.mixkit.co/active_storage/sfx/1231/1231-84.wav" type="audio/wav">
+        </audio>
+    </div>
+
+    <!-- App Scripts -->
+    <script src="globe3d.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
